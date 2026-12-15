@@ -513,8 +513,10 @@ function radius_login_page_styles() {
 	<?php 
 }
 
+add_filter( 'jetpack_enable_open_graph', '__return_false', 99 );
+
 // Theme Updater
 require 'plugin-update-checker/plugin-update-checker.php';
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v6\PucFactory;
 $myUpdateChecker = PucFactory::buildUpdateChecker('https://github.com/BizInk/radius-theme',__FILE__,'radius-theme');
 $myUpdateChecker->setBranch('master');
